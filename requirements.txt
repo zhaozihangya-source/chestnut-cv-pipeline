@@ -1,0 +1,9 @@
+# Core CV pipeline deps. SAM 2 is installed separately from source:
+#   https://github.com/facebookresearch/segment-anything-2
+torch>=2.1
+torchvision
+ultralytics>=8.3      # YOLO11
+sahi>=0.11            # sliced inference
+opencv-python
+numpy
+pillow
