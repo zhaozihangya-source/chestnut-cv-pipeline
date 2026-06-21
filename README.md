@@ -1,5 +1,14 @@
 # Chestnut CV Pipeline — SAM2 + YOLO Auto-Labeling & Detection
 
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-MPS-EE4C2C?logo=pytorch&logoColor=white)
+![YOLO11](https://img.shields.io/badge/YOLO11-Ultralytics-00B8D9)
+![SAM2](https://img.shields.io/badge/SAM_2-Meta_AI-1877F2)
+![SAHI](https://img.shields.io/badge/SAHI-sliced_inference-6E56CF)
+![License](https://img.shields.io/badge/License-MIT-3DA639)
+
+> **TL;DR** — SAM2 自动标注 + 主动学习闭环把 ~500 张田间图的人工标注压到最低，YOLO11 检测 + SAHI 切片推理出结果。一条可复现的"数据 pipeline + 检测"流水线。
+
 > An end-to-end computer-vision pipeline for detecting chestnut tree canopy/branches in
 > real field photos. It combines **YOLO11** detection, **SAM2** pixel-level segmentation,
 > an **active-learning auto-labeling loop**, and **SAHI** sliced inference for dense small
