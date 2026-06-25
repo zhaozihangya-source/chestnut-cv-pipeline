@@ -83,7 +83,8 @@ Before citing results in a resume, each item should have a local or committed ev
 | End-to-end script list | Present | README script table |
 | Sample input/output images | Present | `assets/` |
 | Frozen split file | Missing | TODO |
-| Validation command | Missing | TODO |
+| Evaluation dataset prep command | Present | `scripts/prepare_yolo_eval_dataset.py` |
+| Validation command | Partial | Generated in `dataset_summary.md` after running the prep script |
 | Metric log | Missing | TODO |
 | Failure-case screenshots | Partial | TODO: add more cases |
 | README metric table updated | Started | README evidence status table |
@@ -105,8 +106,9 @@ Do not claim yet:
 
 ## 9. Next Actions
 
-1. Freeze train / val / test split and record counts.
-2. Run baseline YOLO validation.
-3. Fill mAP50, mAP50-95, Precision, Recall, and F1.
-4. Add 6-10 failure-case screenshots with short captions.
-5. Update the resume only after the numbers are backed by logs.
+1. Put the private image directory and YOLO label directory back on the local machine.
+2. Run `scripts/prepare_yolo_eval_dataset.py` to freeze train / val / test and write `data.yaml`.
+3. Run baseline YOLO validation and save the console log / `runs/` output.
+4. Fill mAP50, mAP50-95, Precision, Recall, and F1 from the saved log only.
+5. Add 6-10 failure-case screenshots with short captions.
+6. Update the resume only after the numbers are backed by logs.

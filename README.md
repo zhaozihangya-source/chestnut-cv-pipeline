@@ -81,6 +81,7 @@ that a single full-frame pass misses. / SAHI 把高清图切成 320×320 小块�
 | `scripts/agent_label_tool.py` | YOLO+SAM2 assisted relabeling for the "needs review" images. 难图人工复核辅助工具。 |
 | `scripts/mask_to_yolo.py` | Convert SAM masks → YOLO polygon (segmentation) labels, with noise filtering. mask 转 YOLO 多边形标签。 |
 | `scripts/match_images.py` | Organize images/labels into the YOLO train layout. 整理成 YOLO 训练目录结构。 |
+| `scripts/prepare_yolo_eval_dataset.py` | Freeze train/val/test splits, write `data.yaml`, and generate evaluation evidence files before mAP/F1 reporting. 冻结数据划分并生成评估前置证据。 |
 | `scripts/test_sahi.py` | SAHI sliced inference for dense small-object detection. SAHI 切片推理。 |
 
 ## Tech stack / 技术栈
@@ -97,8 +98,12 @@ pip install -r requirements.txt
 python scripts/label_tool.py          # 1) SAM2 批量打标
 python scripts/mask_to_yolo.py        # 2) mask → YOLO 标签
 python scripts/auto_pseudo_label.py   # 3) 自动过标 / 人工分流
-python scripts/test_sahi.py           # 4) SAHI 切片推理验证
+python scripts/prepare_yolo_eval_dataset.py --images /path/to/images --labels /path/to/labels --output eval_dataset
+python scripts/test_sahi.py           # 5) SAHI 切片推理验证
 ```
+
+Metrics should only be reported after a frozen split exists and `yolo val` logs are saved.
+Do not fill the mAP/F1 table from sample images or pseudo labels alone.
 
 > Each script has a clearly marked config block at the top (paths, thresholds, device).
 > 每个脚本顶部都有「配置区」，集中放路径/阈值/设备。
