@@ -16,6 +16,25 @@
 
 **农业计算机视觉流水线**：用 YOLO 出框 → SAM2 像素级抠图 → 高置信度自动过标（主动学习闭环）→ mask 转 YOLO 多边形 → SAHI 切片推理检测密集小目标。目标是把人工标注量压到最低。
 
+## Evidence status / 当前证据状态
+
+This repo is intentionally honest about what is already reproducible and what still needs
+formal evaluation. It is a pipeline and experiment scaffold first, not a claimed production
+model.
+
+| Item | Current status | Notes |
+|---|---:|---|
+| Field images processed | ~487 | Private field dataset; sample images only are included here. |
+| Auto-label confidence gate | 0.85 | High-confidence outputs can be auto-passed; low-confidence cases go to human review. |
+| Sample visual outputs | Included | See `assets/sample_input.jpg`, `assets/sam_mask.png`, `assets/sahi_detection.jpg`. |
+| SAHI sliced inference | Included | `scripts/test_sahi.py` demonstrates dense/small-object inference. |
+| train / val / test split | To be filled | Planned in `docs/experiment_report.md`; not claimed yet. |
+| mAP / Precision / Recall / F1 | To be filled | Metrics are not published yet; this is the highest-priority next step. |
+| Weights / full dataset | Not public | Excluded for field-data privacy and file size. |
+
+See [`docs/experiment_report.md`](docs/experiment_report.md) for the evaluation protocol,
+metric table, failure-case log, and next steps.
+
 ---
 
 ## Why / 项目背景
